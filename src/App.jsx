@@ -78,10 +78,10 @@ export default function App() {
             <button
               onClick={() => setActiveTab("login")}
               className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${activeTab === "login"
-                  ? "bg-indigo-600 text-white shadow-sm"
-                  : isDark
-                    ? "text-slate-400 hover:text-slate-200"
-                    : "text-slate-600 hover:text-slate-900"
+                ? "bg-indigo-600 text-white shadow-sm"
+                : isDark
+                  ? "text-slate-400 hover:text-slate-200"
+                  : "text-slate-600 hover:text-slate-900"
                 }`}
             >
               {isLoggedIn && currentUser ? `👤 ${currentUser.name.split(" ")[0]} (Logged In)` : "Login"}
@@ -89,10 +89,10 @@ export default function App() {
             <button
               onClick={() => setActiveTab("profiles")}
               className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${activeTab === "profiles"
-                  ? "bg-indigo-600 text-white shadow-sm"
-                  : isDark
-                    ? "text-slate-400 hover:text-slate-200"
-                    : "text-slate-600 hover:text-slate-900"
+                ? "bg-indigo-600 text-white shadow-sm"
+                : isDark
+                  ? "text-slate-400 hover:text-slate-200"
+                  : "text-slate-600 hover:text-slate-900"
                 }`}
             >
               Profiles & Projects
@@ -100,10 +100,10 @@ export default function App() {
             <button
               onClick={() => setActiveTab("api")}
               className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${activeTab === "api"
-                  ? "bg-indigo-600 text-white shadow-sm"
-                  : isDark
-                    ? "text-slate-400 hover:text-slate-200"
-                    : "text-slate-600 hover:text-slate-900"
+                ? "bg-indigo-600 text-white shadow-sm"
+                : isDark
+                  ? "text-slate-400 hover:text-slate-200"
+                  : "text-slate-600 hover:text-slate-900"
                 }`}
             >
               API Calling

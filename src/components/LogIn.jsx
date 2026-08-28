@@ -49,11 +49,10 @@ export default function LogIn({
   if (isLoggedIn && currentUser) {
     return (
       <div
-        className={`max-w-xl mx-auto rounded-2xl p-6 shadow-xl text-left mt-6 border transition-colors ${
-          isDark
+        className={`max-w-xl mx-auto rounded-2xl p-6 shadow-xl text-left mt-6 border transition-colors ${isDark
             ? "bg-slate-900 border-slate-800 text-slate-100"
             : "bg-white border-slate-200 text-slate-900 shadow-slate-200/60"
-        }`}
+          }`}
       >
         <div className={`flex items-center justify-between pb-4 border-b mb-6 ${isDark ? "border-slate-800" : "border-slate-100"}`}>
           <h2 className="text-xl font-bold">Logged In User Profile</h2>
@@ -66,11 +65,10 @@ export default function LogIn({
         </div>
 
         <div
-          className={`flex flex-col sm:flex-row items-center sm:items-start gap-5 mb-6 p-4 rounded-xl border transition-colors ${
-            isDark
+          className={`flex flex-col sm:flex-row items-center sm:items-start gap-5 mb-6 p-4 rounded-xl border transition-colors ${isDark
               ? "bg-slate-950 border-slate-800"
               : "bg-slate-50 border-slate-200"
-          }`}
+            }`}
         >
           <img
             src={currentUser.profile_picture}
@@ -99,11 +97,10 @@ export default function LogIn({
             {(projects || []).map((project, idx) => (
               <div
                 key={idx}
-                className={`p-3 rounded-lg border flex justify-between items-center transition-colors ${
-                  isDark
+                className={`p-3 rounded-lg border flex justify-between items-center transition-colors ${isDark
                     ? "bg-slate-950 border-slate-800 text-slate-300"
                     : "bg-slate-50 border-slate-200 text-slate-700"
-                }`}
+                  }`}
               >
                 <div>
                   <h5 className={`text-sm font-semibold ${isDark ? "text-white" : "text-slate-900"}`}>
@@ -114,11 +111,10 @@ export default function LogIn({
                   </p>
                 </div>
                 <span
-                  className={`text-[10px] px-2 py-0.5 rounded font-semibold ${
-                    isDark
+                  className={`text-[10px] px-2 py-0.5 rounded font-semibold ${isDark
                       ? "bg-indigo-950 text-indigo-300 border border-indigo-800/60"
                       : "bg-indigo-100 text-indigo-700 border border-indigo-200"
-                  }`}
+                    }`}
                 >
                   Active
                 </span>
@@ -132,11 +128,10 @@ export default function LogIn({
 
   return (
     <div
-      className={`max-w-md mx-auto rounded-2xl p-6 shadow-xl mt-6 border transition-colors ${
-        isDark
+      className={`max-w-md mx-auto rounded-2xl p-6 shadow-xl mt-6 border transition-colors ${isDark
           ? "bg-slate-900 border-slate-800 text-slate-100"
           : "bg-white border-slate-200 text-slate-900 shadow-slate-200/60"
-      }`}
+        }`}
     >
       <h2 className="text-2xl font-bold text-center mb-1">User Login</h2>
       <p className={`text-center text-xs mb-6 ${isDark ? "text-slate-400" : "text-slate-500"}`}>
@@ -160,11 +155,10 @@ export default function LogIn({
             placeholder="e.g. robel or Person1@gmail.com"
             value={usernameInput}
             onChange={(e) => setUsernameInput(e.target.value)}
-            className={`p-2.5 rounded-lg border text-sm focus:outline-none focus:border-indigo-500 ${
-              isDark
+            className={`p-2.5 rounded-lg border text-sm focus:outline-none focus:border-indigo-500 ${isDark
                 ? "bg-slate-950 border-slate-700 text-white placeholder-slate-500"
                 : "bg-slate-50 border-slate-300 text-slate-900 placeholder-slate-400"
-            }`}
+              }`}
           />
         </div>
 
@@ -178,11 +172,10 @@ export default function LogIn({
             placeholder="Enter password..."
             value={passwordInput}
             onChange={(e) => setPasswordInput(e.target.value)}
-            className={`p-2.5 rounded-lg border text-sm focus:outline-none focus:border-indigo-500 ${
-              isDark
+            className={`p-2.5 rounded-lg border text-sm focus:outline-none focus:border-indigo-500 ${isDark
                 ? "bg-slate-950 border-slate-700 text-white placeholder-slate-500"
                 : "bg-slate-50 border-slate-300 text-slate-900 placeholder-slate-400"
-            }`}
+              }`}
           />
         </div>
 
@@ -208,11 +201,10 @@ export default function LogIn({
                   setPasswordInput(p.password);
                   setError("");
                 }}
-                className={`text-[11px] p-2 rounded border cursor-pointer transition-colors flex justify-between items-center ${
-                  isDark
+                className={`text-[11px] p-2 rounded border cursor-pointer transition-colors flex justify-between items-center ${isDark
                     ? "bg-slate-950 border-slate-800/80 hover:border-indigo-500/50 text-slate-300 hover:text-white"
                     : "bg-slate-50 border-slate-200 hover:border-indigo-400 text-slate-700 hover:text-indigo-600"
-                }`}
+                  }`}
                 title="Click to autofill"
               >
                 <span>

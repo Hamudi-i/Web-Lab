@@ -77,11 +77,10 @@ export default function Projects() {
             <button
               key={cat.id}
               onClick={() => setActiveCategory(cat.id)}
-              className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                activeCategory === cat.id
+              className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${activeCategory === cat.id
                   ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/20"
                   : "bg-slate-900 text-slate-400 hover:text-white border border-slate-800"
-              }`}
+                }`}
             >
               {cat.label}
             </button>

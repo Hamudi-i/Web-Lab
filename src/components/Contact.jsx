@@ -14,20 +14,18 @@ export default function Contact({
 
   return (
     <div
-      className={`rounded-2xl p-6 text-left shadow-md flex flex-col justify-between border transition-colors ${
-        isDark
+      className={`rounded-2xl p-6 text-left shadow-md flex flex-col justify-between border transition-colors ${isDark
           ? "bg-slate-900 border-slate-800 text-slate-100"
           : "bg-white border-slate-200 text-slate-900 shadow-slate-200/50"
-      }`}
+        }`}
     >
       <div>
         <div className="flex items-center gap-4 mb-4">
           <img
             src={profile_picture}
             alt={name}
-            className={`w-16 h-16 rounded-full object-cover border-2 border-indigo-500 shadow-sm ${
-              isDark ? "bg-slate-800" : "bg-slate-100"
-            }`}
+            className={`w-16 h-16 rounded-full object-cover border-2 border-indigo-500 shadow-sm ${isDark ? "bg-slate-800" : "bg-slate-100"
+              }`}
           />
           <div>
             <h3 className={`text-lg font-bold ${isDark ? "text-white" : "text-slate-900"}`}>
@@ -47,11 +45,10 @@ export default function Contact({
 
         {password && (
           <div
-            className={`mb-4 p-2.5 rounded-lg border flex items-center justify-between text-xs transition-colors ${
-              isDark
+            className={`mb-4 p-2.5 rounded-lg border flex items-center justify-between text-xs transition-colors ${isDark
                 ? "bg-slate-950 border-slate-800"
                 : "bg-slate-50 border-slate-200"
-            }`}
+              }`}
           >
             <div>
               <span className={isDark ? "text-slate-400 font-medium" : "text-slate-500 font-medium"}>
@@ -80,11 +77,10 @@ export default function Contact({
           {projects.map((project, idx) => (
             <li
               key={idx}
-              className={`p-2 rounded-lg border transition-colors ${
-                isDark
+              className={`p-2 rounded-lg border transition-colors ${isDark
                   ? "bg-slate-950 border-slate-800/80 text-slate-300"
                   : "bg-slate-50 border-slate-200 text-slate-700"
-              }`}
+                }`}
             >
               <span className={`font-semibold ${isDark ? "text-white" : "text-slate-900"}`}>
                 {project.title}:{" "}
