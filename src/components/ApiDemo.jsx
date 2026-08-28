@@ -24,47 +24,48 @@ export default function ApiDemo({ isDark = true }) {
   }, []);
 
   return (
-    <div className="p-6 max-w-5xl mx-auto">
-      <h2 className={`text-2xl font-bold text-center mb-2 ${isDark ? "text-white" : "text-slate-900"}`}>
-        API Calling Practice (JSONPlaceholder)
-      </h2>
-      <p className={`text-center text-sm mb-6 ${isDark ? "text-slate-400" : "text-slate-600"}`}>
-        Fetched live posts using <code className="text-indigo-500 font-mono font-bold">useEffect</code> and <code className="text-indigo-500 font-mono font-bold">fetch()</code>
-      </p>
+    <div className={`mx-auto max-w-6xl rounded-[28px] border p-6 shadow-[0_20px_60px_rgba(15,23,42,0.18)] transition-colors ${isDark ? "border-slate-800 bg-slate-900/80" : "border-slate-200 bg-white/80"}`}>
+      <div className="mb-6 text-center">
+        <p className={`text-[10px] font-semibold uppercase tracking-[0.28em] ${isDark ? "text-violet-300" : "text-violet-600"}`}>
+          Live insights
+        </p>
+        <h2 className={`mt-2 text-3xl font-black tracking-tight ${isDark ? "text-white" : "text-slate-900"}`}>
+          Studio feed
+        </h2>
+        <p className={`mt-2 text-sm ${isDark ? "text-slate-300" : "text-slate-600"}`}>
+          Fresh project highlights pulled in from an external API feed.
+        </p>
+      </div>
 
       {loading && (
-        <p className="text-center text-indigo-500 text-sm animate-pulse py-8 font-semibold">
-          Loading API data...
+        <p className="py-10 text-center text-sm font-semibold text-violet-500 animate-pulse">
+          Loading fresh updates...
         </p>
       )}
 
       {error && (
-        <div className="p-4 bg-red-950/60 border border-red-800 rounded-xl text-red-300 text-center text-sm">
+        <div className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-center text-sm text-rose-300">
           Error: {error}
         </div>
       )}
 
       {!loading && !error && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {posts.map((post) => (
-            <div
+            <article
               key={post.id}
-              className={`p-5 rounded-xl text-left flex flex-col justify-between border shadow-sm transition-colors ${
-                isDark
-                  ? "bg-slate-900 border-slate-800 text-slate-100"
-                  : "bg-white border-slate-200 text-slate-900 shadow-slate-200/50"
-              }`}
+              className={`rounded-[24px] border p-5 shadow-sm transition-colors ${isDark ? "border-slate-800 bg-slate-950/60 text-slate-100" : "border-slate-200 bg-slate-50 text-slate-900"}`}
             >
-              <div>
-                <span className="text-xs font-mono text-indigo-500 font-bold">Post #{post.id}</span>
-                <h3 className={`text-base font-bold mt-1 mb-2 capitalize line-clamp-1 ${isDark ? "text-white" : "text-slate-900"}`}>
-                  {post.title}
-                </h3>
-                <p className={`text-xs line-clamp-3 ${isDark ? "text-slate-400" : "text-slate-600"}`}>
-                  {post.body}
-                </p>
-              </div>
-            </div>
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-violet-500">
+                Post #{post.id}
+              </span>
+              <h3 className={`mt-3 text-lg font-black tracking-tight ${isDark ? "text-white" : "text-slate-900"}`}>
+                {post.title}
+              </h3>
+              <p className={`mt-3 text-sm leading-6 ${isDark ? "text-slate-300" : "text-slate-600"}`}>
+                {post.body}
+              </p>
+            </article>
           ))}
         </div>
       )}

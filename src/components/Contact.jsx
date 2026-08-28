@@ -14,76 +14,69 @@ export default function Contact({
 
   return (
     <div
-      className={`rounded-2xl p-6 text-left shadow-md flex flex-col justify-between border transition-colors ${isDark
-          ? "bg-slate-900 border-slate-800 text-slate-100"
-          : "bg-white border-slate-200 text-slate-900 shadow-slate-200/50"
-        }`}
+      className={`rounded-[28px] border p-5 shadow-[0_18px_50px_rgba(15,23,42,0.12)] transition-all duration-300 hover:-translate-y-1 ${
+        isDark ? "border-slate-800 bg-slate-900/80 text-slate-100" : "border-slate-200 bg-white text-slate-900"
+      }`}
     >
-      <div>
-        <div className="flex items-center gap-4 mb-4">
-          <img
-            src={profile_picture}
-            alt={name}
-            className={`w-16 h-16 rounded-full object-cover border-2 border-indigo-500 shadow-sm ${isDark ? "bg-slate-800" : "bg-slate-100"
-              }`}
-          />
-          <div>
-            <h3 className={`text-lg font-bold ${isDark ? "text-white" : "text-slate-900"}`}>
-              {name}
-            </h3>
-            {username && (
-              <p className="text-xs text-indigo-500 font-mono">@{username}</p>
-            )}
-            <p className={`text-xs ${isDark ? "text-slate-300" : "text-slate-600"}`}>
-              {email}
-            </p>
-            <p className={`text-xs font-mono ${isDark ? "text-slate-400" : "text-slate-500"}`}>
-              {phone}
-            </p>
+      <div className="flex items-start gap-4">
+        <img
+          src={profile_picture}
+          alt={name}
+          className="h-16 w-16 rounded-2xl border-2 border-violet-500 object-cover shadow-lg shadow-violet-500/20"
+        />
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="truncate text-lg font-black tracking-tight">{name}</h3>
+            <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] ${isDark ? "bg-emerald-500/10 text-emerald-300" : "bg-emerald-100 text-emerald-700"}`}>
+              active
+            </span>
           </div>
+          {username && <p className="mt-1 text-xs font-mono font-semibold text-violet-500">@{username}</p>}
+          <p className={`mt-2 text-xs ${isDark ? "text-slate-300" : "text-slate-600"}`}>{email}</p>
+          <p className={`mt-1 text-xs font-mono ${isDark ? "text-slate-400" : "text-slate-500"}`}>{phone}</p>
         </div>
+      </div>
 
-        {password && (
-          <div
-            className={`mb-4 p-2.5 rounded-lg border flex items-center justify-between text-xs transition-colors ${isDark
-                ? "bg-slate-950 border-slate-800"
-                : "bg-slate-50 border-slate-200"
-              }`}
-          >
+      {password && (
+        <div
+          className={`mt-5 rounded-2xl border p-3 ${
+            isDark ? "border-slate-800 bg-slate-950/60" : "border-slate-200 bg-slate-50"
+          }`}
+        >
+          <div className="flex items-center justify-between gap-4">
             <div>
-              <span className={isDark ? "text-slate-400 font-medium" : "text-slate-500 font-medium"}>
-                Password:{" "}
+              <span className={`text-[10px] font-semibold uppercase tracking-[0.2em] ${isDark ? "text-slate-400" : "text-slate-500"}`}>
+                Password
               </span>
-              <span className={`font-mono font-semibold ${isDark ? "text-slate-200" : "text-slate-800"}`}>
+              <p className={`mt-1 font-mono text-sm ${isDark ? "text-slate-200" : "text-slate-800"}`}>
                 {showPassword ? password : "••••••••"}
-              </span>
+              </p>
             </div>
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="text-[11px] text-indigo-500 hover:text-indigo-600 font-semibold cursor-pointer"
+              className="rounded-lg bg-violet-500/10 px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-violet-500 transition hover:bg-violet-500/20"
             >
               {showPassword ? "Hide" : "Show"}
             </button>
           </div>
-        )}
-      </div>
+        </div>
+      )}
 
-      <div className={`mt-2 pt-4 border-t ${isDark ? "border-slate-800" : "border-slate-100"}`}>
-        <h4 className={`text-xs font-semibold uppercase tracking-wider mb-2 ${isDark ? "text-slate-400" : "text-slate-500"}`}>
-          Projects:
+      <div className={`mt-5 border-t pt-4 ${isDark ? "border-slate-800" : "border-slate-200"}`}>
+        <h4 className={`mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] ${isDark ? "text-slate-400" : "text-slate-500"}`}>
+          Projects
         </h4>
-        <ul className="space-y-1.5 text-xs">
+        <ul className="space-y-2 text-xs">
           {projects.map((project, idx) => (
             <li
               key={idx}
-              className={`p-2 rounded-lg border transition-colors ${isDark
-                  ? "bg-slate-950 border-slate-800/80 text-slate-300"
-                  : "bg-slate-50 border-slate-200 text-slate-700"
-                }`}
+              className={`rounded-2xl border p-2.5 ${
+                isDark ? "border-slate-800 bg-slate-950/60 text-slate-300" : "border-slate-200 bg-slate-50 text-slate-700"
+              }`}
             >
-              <span className={`font-semibold ${isDark ? "text-white" : "text-slate-900"}`}>
-                {project.title}:{" "}
+              <span className={`font-bold ${isDark ? "text-white" : "text-slate-900"}`}>
+                {project.title}: 
               </span>
               <span>{project.desc}</span>
             </li>
